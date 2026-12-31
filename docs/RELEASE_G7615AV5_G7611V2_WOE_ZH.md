@@ -14,6 +14,7 @@
 | **FerroOS / ZWRT 主体固件与控制面** | **Heroicus** | https://github.com/Heroicus/ZWRT-G100S-17N3 — 提供 FerroOS `25.12.6 / 5.0.5`、ZX279133 `Linux 7.3.10` 内核适配、纯 Rust 控制面（`zte-core` / `ferro-apid`）、`ferro-web` 界面、NPU/PON 驱动及防砖体系 |
 | **原生 MT7915 / MT7916 0-CPU 硬件 WOE 驱动** | **fxfall（Fall Fall）** | https://github.com/fxfall/ZWRT — 原补丁 `200-zte-mt7915-woe-0cpu-offload.patch`（commit `e8e63f4f`，*"zte, mt76: harden Wi-Fi WOE control plane, SMP affinity, storm shield & tiered slab"*）；本仓库适配移植为 `package/kernel/mt76/woe/patches/250-zte-mt7915-woe-0cpu-offload.patch`，实现 MT7916 Wi-Fi 6 0-CPU 硬件卸载 |
 | **上游基础操作系统与驱动框架** | **OpenWrt** | https://github.com/openwrt/openwrt — `OpenWrt 25.12.6` 与 `mt76` 无线驱动基线 |
+| **中兴光猫开启 Telnet 工具（`zteOnu.exe`）** | **thank243** | https://github.com/thank243/zteOnu — 提供中兴光猫开启 Telnet 开源 CLI 工具 `zteOnu.exe` 及工厂模式解锁协议参考 |
 
 **本仓库移植与适配内容**：
 - 新增 `G7615AV5` 与 `G7611V2` 设备树、镜像 profile、默认配置与 Zero-TTL 辅助工具（`transit.itb`、`mtd_write_strict_g7615av5`）；
@@ -46,6 +47,12 @@
 | `ferroos-zte-zx279133-zte_g7611v2.manifest` | `11,285 B` | `89df9ddf728772b2bcb254061874c7aa46f4ada87e3aadcb824536305a927b60` | 预装软件包清单 |
 | `SHA256SUMS-g7611v2.txt` | `344 B` | — | 校验文件 |
 
+### 3. 配套免拆机开启 Telnet 工具（Windows · 零依赖网页纯净版）
+
+| 文件名 | 大小 | SHA-256 | 说明 |
+| --- | ---: | --- | --- |
+| `zte-telnet-tool-clean-win.zip` | `3,309,816 B` | `7ab76e6f7bb1b48c5d6f8e90f9b9a181136f9d63039e26f5ce8479dbb4bc8439` | 需 Windows + **Node.js 18+**；解压后双击 `启动.bat` 打开 `http://127.0.0.1:8080`。内置上游 `thank243/zteOnu` 的 `tools/zteOnu.exe`、工厂模式探测/解锁与 Telnet 管理命令库；零第三方依赖、不装驱动、不外联（已剔除本地日志与个人配置） |
+
 ---
 
 ## 闪存安全红线（两款机型通用）
@@ -75,7 +82,7 @@ sysupgrade /tmp/ferroos-zte-zx279133-zte_g7615av5-squashfs-sysupgrade.bin
 
 > 详细原理与脚本源码见仓库 `docs/G7615AV5_FERROOS_ZH.md`、`tools/g7615av5/build-transit-itb.sh`、`tools/g7615av5/mtd_write_strict_g7615av5.c`。
 
-1. **开启原厂 Telnet** 并登录，核对：
+1. **开启原厂 Telnet**（可下载本 Release 附件 **`zte-telnet-tool-clean-win.zip`**，解压后双击 `启动.bat` 在 `http://127.0.0.1:8080` 内置调用 `zteOnu` 或 5 步工厂模式解锁开启）并登录，核对：
    - `cat /proc/capability/flashtype`（确认已验证颗粒 `HYF2GQ4UAACAE`，`256B OOB`）
    - `cat /proc/mtd` 与 `cat /proc/cmdline`（确认当前启动槽位）
 2. **只读整片备份**：使用 `mtd_debug read` + `tftp -p` 备份 `mtd1..mtd11` 及 `env_stock.bin`（`mtd1 + 0x280000`）到电脑并记录 SHA-256。
