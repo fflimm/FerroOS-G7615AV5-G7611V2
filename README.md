@@ -33,6 +33,11 @@
 - 优化 `G7615AV5` 面板 `green:wlan` 默认触发器（`phy0radio`）与广西移动 PON 表单精简折叠；
 - 附带经脱敏整理的零依赖 Windows 开启 Telnet 网页工具包（内置 `thank243/zteOnu`）。
 
+### 移植维护与贡献者
+
+- **项目维护者**：**fflimm** — 硬件实机测试、`G7615AV5` / `G7611V2` 需求定制与仓库维护
+- **AI 协作贡献**：**Antigravity（Google DeepMind）** — 协助完成 `G7615AV5` & `G7611V2` 设备树适配、MT7916 0-CPU WOE 补丁集成、Zero-TTL 免拆机过渡脚本与实机调试、构建校验、工具脱敏及发布文档整理
+
 ---
 
 ## 直接下载（Release `v5.0.5-woe-g7615av5-g7611v2`）
